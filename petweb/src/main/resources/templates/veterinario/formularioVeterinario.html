@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Veterinário</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream:      #F7F0E6;
+      --sand:       #E8D9C0;
+      --clay:       #C4956A;
+      --bark:       #5C4033;
+      --bark-dark:  #3E2A1E;
+      --moss:       #2F855A;
+      --moss-dark:  #276749;
+      --text:       #3A2A1E;
+      --text-light: #7A5C46;
+      --error:      #C53030;
+      --radius:     12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 24px;
+      background: linear-gradient(160deg, #F7F0E6 0%, #EAD7C5 100%);
+      position: relative;
+    }
+
+    body::before {
+      content: '🐾 🐾 🐾 🐾 🐾';
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 80px;
+      opacity: 0.04;
+      pointer-events: none;
+      letter-spacing: 60px;
+    }
+
+    .container {
+      background: #FFFDF9;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 8px 24px rgba(0,0,0,0.10),
+        0 24px 48px rgba(0,0,0,0.08);
+      overflow: hidden;
+      animation: cardIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .banner {
+      height: 130px;
+      background: linear-gradient(160deg, #2B5038 0%, #1E3828 60%, #162B1E 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% -20%, rgba(196,149,106,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at -10% 100%, rgba(58,107,74,0.5) 0%, transparent 60%);
+    }
+
+    .banner::after {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.07);
+      top: -60px; right: -60px;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .banner-icon {
+      position: relative;
+      z-index: 1;
+      width: 72px; height: 72px;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-7px); }
+    }
+
+    .body {
+      padding: 32px 30px 28px;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .heading h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .heading p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 300;
+    }
+
+    .heading-bar {
+      width: 36px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--clay), var(--moss));
+      border-radius: 99px;
+      margin: 10px auto 0;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--clay);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 16px;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--sand);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: opacity 0.2s;
+    }
+
+    .input-wrap:focus-within .input-icon { opacity: 1; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px 12px 12px 38px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--cream);
+      border: 1.5px solid var(--sand);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    input:focus {
+      border-color: var(--moss);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(47,133,90,0.1);
+    }
+
+    input::placeholder { color: #BFA998; font-weight: 300; }
+
+    button[type="submit"] {
+      margin-top: 8px;
+      padding: 13px;
+      border: none;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--moss) 0%, var(--moss-dark) 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(47,133,90,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(47,133,90,0.4);
+    }
+
+    button[type="submit"]:active { transform: translateY(0); }
+
+    .msg {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .error {
+      background: rgba(197,48,48,0.07);
+      border: 1px solid rgba(197,48,48,0.2);
+      color: var(--error);
+    }
+
+    .success {
+      background: rgba(47,133,90,0.07);
+      border: 1px solid rgba(47,133,90,0.2);
+      color: var(--moss);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #C0AFA0;
+      padding: 0 30px 22px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+      .body { padding: 24px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="banner">
+      <div class="banner-icon">🩺</div>
+    </div>
+
+    <div class="body">
+
+      <div class="heading">
+        <h1>Novo Veterinário</h1>
+        <p>Preencha os dados para cadastrar o profissional</p>
+        <div class="heading-bar"></div>
+      </div>
+
+      <form th:action="@{/veterinarios/salvar}" method="post" th:object="${veterinario}">
+
+        <input type="hidden" th:field="*{idVeterinario}">
+
+        <p class="section-label">Dados Pessoais</p>
+
+        <div class="form-group">
+          <label for="nomeVeterinario">Nome Completo</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text"
+                   id="nomeVeterinario"
+                   name="nomeVeterinario"
+                   th:field="*{nomeVeterinario}"
+                   placeholder="Dr. João da Silva"
+                   required
+                   autocomplete="name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cpfVeterinario">CPF</label>
+            <div class="input-wrap">
+              <span class="input-icon">🪪</span>
+              <input type="text"
+                     id="cpfVeterinario"
+                     name="cpfVeterinario"
+                     th:field="*{cpfVeterinario}"
+                     placeholder="000.000.000-00"
+                     required
+                     maxlength="14"
+                     autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="telefoneVeterinario">Telefone</label>
+            <div class="input-wrap">
+              <span class="input-icon">📞</span>
+              <input type="tel"
+                     id="telefoneVeterinario"
+                     name="telefoneVeterinario"
+                     th:field="*{telefoneVeterinario}"
+                     placeholder="(11) 99999-9999"
+                     required
+                     autocomplete="tel">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="emailVeterinario">E-mail</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email"
+                   id="emailVeterinario"
+                   name="emailVeterinario"
+                   th:field="*{emailVeterinario}"
+                   placeholder="joao@clinicapet.com.br"
+                   required
+                   autocomplete="email">
+          </div>
+        </div>
+
+        <p class="section-label">Dados Profissionais</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="crmvVeterinario">CRMV</label>
+            <div class="input-wrap">
+              <span class="input-icon">📋</span>
+              <input type="text"
+                     id="crmvVeterinario"
+                     name="crmvVeterinario"
+                     th:field="*{crmvVeterinario}"
+                     placeholder="SP-12345"
+                     required
+                     autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="especialidadeVeterinario">Especialidade</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔬</span>
+              <input type="text"
+                     id="especialidadeVeterinario"
+                     name="especialidadeVeterinario"
+                     th:field="*{especialidadeVeterinario}"
+                     placeholder="Clínica Geral"
+                     autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit">
+          <span>Salvar Cadastro</span>
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <p class="msg error"   th:if="${param.error}">⚠️ Erro ao salvar. Verifique os dados e tente novamente.</p>
+      <p class="msg success" th:if="${param.sucesso}">✅ Veterinário cadastrado com sucesso.</p>
+
+    </div>
+
+    <div class="footer">© 2026 Clínica Veterinária</div>
+
+  </div>
+
+</body>
+</html>

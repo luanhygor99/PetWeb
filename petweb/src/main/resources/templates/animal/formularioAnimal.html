@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Animal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:      #F7F0E6;
+    --sand:       #E8D9C0;
+    --clay:       #C4956A;
+    --bark:       #5C4033;
+    --bark-dark:  #3E2A1E;
+    --moss:       #2F855A;
+    --moss-dark:  #276749;
+    --moss-light: #EBF5F0;
+    --text:       #3A2A1E;
+    --text-light: #7A5C46;
+    --error:      #C53030;
+    --radius:     12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+    color: var(--text);
+    background: linear-gradient(rgba(245,233,220,0.92), rgba(234,215,197,0.95));
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '🐾 🐾 🐾 🐾 🐾';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 80px;
+    opacity: 0.04;
+    pointer-events: none;
+    letter-spacing: 60px;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Header ── */
+  .header-card {
+    background: linear-gradient(160deg, #2B5038 0%, #1E3828 60%, #162B1E 100%);
+    border-radius: 20px 20px 0 0;
+    padding: 28px 32px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% -20%, rgba(196,149,106,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at -10% 110%, rgba(58,107,74,0.45) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .header-card::after {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: -80px; right: -60px;
+    animation: spin 22s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .header-icon {
+    position: relative;
+    z-index: 1;
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+
+  .header-info { position: relative; z-index: 1; }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .header-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  /* ── Form card ── */
+  .form-card {
+    background: #FFFDF9;
+    border-radius: 0 0 20px 20px;
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.06),
+      0 16px 40px rgba(0,0,0,0.1);
+    padding: 32px 36px 36px;
+  }
+
+  /* ── Field group ── */
+  .field {
+    margin-bottom: 20px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--text-light);
+    margin-bottom: 7px;
+  }
+
+  .field input,
+  .field select {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--sand);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field input:focus,
+  .field select:focus {
+    border-color: var(--moss);
+    box-shadow: 0 0 0 3px rgba(47,133,90,0.1);
+    background: #fff;
+  }
+
+  /* select arrow */
+  .select-wrap {
+    position: relative;
+  }
+
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+
+  /* two-column grid */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--sand);
+    margin: 24px 0;
+  }
+
+  /* ── Submit button ── */
+  .btn-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    background: linear-gradient(135deg, #2B5038, #1E3828);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30,56,40,0.35);
+    filter: brightness(1.08);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #C0AFA0;
+    padding: 18px 0 0;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 560px) {
+    .form-card { padding: 24px 20px 28px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header-card">
+    <div class="header-icon">🐾</div>
+    <div class="header-info">
+      <div class="header-title">Cadastro de Animal</div>
+      <div class="header-sub">Preencha os dados do paciente</div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <form th:action="@{/animais/salvar}" method="post" th:object="${animal}">
+
+      <input type="hidden" th:field="*{idAnimal}">
+
+      <div class="field-row">
+        <div class="field">
+          <label for="nomeAnimal">Nome</label>
+          <input type="text" id="nomeAnimal" th:field="*{nomeAnimal}" placeholder="Ex: Rex">
+        </div>
+        <div class="field">
+          <label for="racaAnimal">Raça</label>
+          <input type="text" id="racaAnimal" th:field="*{racaAnimal}" placeholder="Ex: Labrador">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="porteAnimal">Porte</label>
+          <input type="text" id="porteAnimal" th:field="*{porteAnimal}" placeholder="Ex: Médio">
+        </div>
+        <div class="field">
+          <label for="pesoAnimal">Peso (kg)</label>
+          <input type="number" step="0.01" id="pesoAnimal" th:field="*{pesoAnimal}" placeholder="Ex: 12.5">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="field">
+        <label for="cliente">Tutor</label>
+        <div class="select-wrap">
+          <select id="cliente" th:field="*{cliente}">
+            <option value="">Selecione o tutor</option>
+            <option th:each="cliente : ${clientes}"
+                    th:value="${cliente.idCliente}"
+                    th:text="${cliente.nomeCliente}">
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Salvar Animal</button>
+
+    </form>
+  </div>
+
+  <div class="footer">Sistema de Gestão Veterinária &mdash; Animais</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Consultas</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Cadastro de Cojnsultas</h1>
+    <form th:action="@{/consultas/salvar}" method="post" th:object="${consulta}">
+
+    <input type="hidden" th:field="*{idConsulta}">
+
+    <label for="dataConsulta">Data:</label>
+    <input type="text" id="dataConsulta" th:field="*{dataConsulta}"><br><br>
+
+    <label for="horaConsulta">Consulta:</label>
+    <input type="text" id="horaConsulta" th:field="*{horaConsulta}"><br><br>
+
+    <label for="idAnimal">Animal:</label>
+    <input type="text" id="idAnimal" th:field="*{idAnimal}"><br><br>
+
+    <label for="observacaoConsulta">Observação:</label>
+    <input type="text" id="observacaoConsulta" th:field="*{observacaoConsulta}"><br><br>
+
+    <label for="valorConsulta">Valor:</label>
+    <input type="text" id="valorConsulta" th:field="*{valorConsulta}"><br><br>
+
+    <label for="diagnosticoConsulta">Diagnostico:</label>
+    <input type="text" id="diagnosticoConsulta" th:field="*{diagnosticoConsulta}"><br><br>
+
+    <label for="tratamentoConsulta">Tratamento:</label>
+    <input type="text" id="tratamentoConsulta" th:field="*{tratamentoConsulta}"><br><br>
+
+    <label for="enderecoAnimal">Peso:</label>
+    <select th:field="*{cliente}">
+        <option value="" disabled selected>Selecione o tutor</option>
+        <option th:each="animal : ${animais}"
+                th:text="${animal.nomeAnimal}"
+                th:value="${animal.idAnimal}"
+            </option>
+    </select>
+
+
+    <!--<label for="cpfAnimal">CPF:</label>
+    <input type="text" id="cpfAnimal" th:field="*{cpfAnimal}"><br><br> -->
+
+    <button type="submit">Salvar</button>
+    </form>   
+</body>
+</html>

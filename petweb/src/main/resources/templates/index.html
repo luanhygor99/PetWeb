@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetWeb — Clínica Veterinária</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:      #F9F4EE;
+    --cream-dark: #EDE3D6;
+    --sand:       #D9C5A8;
+    --clay:       #B8845A;
+    --clay-dark:  #8C5E38;
+    --forest:     #1E4A34;
+    --forest-mid: #2A6347;
+    --forest-lit: #3D8B62;
+    --bark:       #4A2F1A;
+    --text:       #2A1F14;
+    --text-mid:   #6B4F35;
+    --text-soft:  #A08060;
+    --white:      #FFFFFF;
+    --error:      #B03030;
+    --radius-sm:  8px;
+    --radius-md:  14px;
+    --radius-lg:  24px;
+    --radius-xl:  36px;
+    --shadow-card: 0 2px 4px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.10), 0 40px 80px rgba(0,0,0,0.07);
+    --shadow-btn:  0 4px 16px rgba(30,74,52,0.35);
+    --transition:  0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  #page-landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bg-organic {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bg-organic::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,139,98,0.12) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    animation: driftA 18s ease-in-out infinite alternate;
+  }
+
+  .bg-organic::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,132,90,0.10) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    animation: driftB 22s ease-in-out infinite alternate;
+  }
+
+  @keyframes driftA {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-60px, 80px) scale(1.15); }
+  }
+  @keyframes driftB {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(80px, -60px) scale(1.1); }
+  }
+
+  nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid rgba(184,132,90,0.15);
+    backdrop-filter: blur(8px);
+    background: rgba(249,244,238,0.8);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--forest), var(--forest-lit));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(30,74,52,0.3);
+  }
+
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--forest);
+    letter-spacing: 0.3px;
+  }
+
+  .nav-logo-text span { color: var(--clay); }
+
+  .nav-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--sand);
+    border-radius: 99px;
+    background: var(--cream-dark);
+  }
+
+  .hero {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    text-align: center;
+  }
+
+  .hero-inner {
+    max-width: 600px;
+    animation: heroIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest-mid);
+    background: rgba(42,99,71,0.08);
+    border: 1px solid rgba(42,99,71,0.15);
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 28px;
+  }
+
+  .hero-tag::before { content: '●'; font-size: 7px; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--forest);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 460px;
+    margin: 0 auto 40px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,74,52,0.45);
+    background: linear-gradient(135deg, var(--forest-mid) 0%, var(--forest-lit) 100%);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--bark);
+    border: 1.5px solid var(--clay);
+    border-radius: var(--radius-md);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    background: var(--clay);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(184,132,90,0.3);
+  }
+
+  .features {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(184,132,90,0.15);
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 36px;
+    border-right: 1px solid rgba(184,132,90,0.12);
+    animation: heroIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .feature-item:last-child { border-right: none; }
+
+  .feature-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--cream-dark), var(--sand));
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .feature-text strong {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .feature-text span {
+    font-size: 0.75rem;
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+
+  #page-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    position: relative;
+    background: linear-gradient(160deg, rgba(249,244,238,0.97) 0%, rgba(237,227,214,0.98) 100%);
+  }
+
+  #page-login .bg-organic { position: absolute; }
+
+  .login-split {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 540px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    z-index: 1;
+    animation: heroIn 0.8s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .login-deco {
+    flex: 0 0 340px;
+    background: linear-gradient(170deg, var(--forest) 0%, #122B1E 60%, #0D1F15 100%);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-deco::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: -100px; right: -100px;
+    animation: spin 30s linear infinite;
+  }
+
+  .login-deco::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,132,90,0.12);
+    bottom: -60px; left: -60px;
+    animation: spin 20s linear infinite reverse;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .deco-top { position: relative; z-index: 1; }
+
+  .deco-logo {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 28px;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .deco-top h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .deco-top p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .deco-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .deco-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-md);
+  }
+
+  .deco-stat-icon {
+    font-size: 18px;
+    width: 36px; height: 36px;
+    background: rgba(61,139,98,0.2);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .deco-stat-text strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .deco-stat-text span {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .login-form-panel {
+    flex: 1;
+    background: var(--white);
+    padding: 52px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .login-heading { margin-bottom: 36px; }
+
+  .login-heading h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .login-heading p {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-weight: 300;
+  }
+
+  .login-divider {
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clay), var(--forest-lit));
+    border-radius: 99px;
+    margin-top: 14px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+  }
+
+  .input-wrap { position: relative; }
+
+  .input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .input-wrap:focus-within .input-icon { opacity: 0.9; }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 13px 44px 13px 40px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--forest-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(42,99,71,0.08);
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-soft);
+    padding: 5px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+
+  .toggle-pw:hover { color: var(--forest); }
+
+  .form-submit {
+    margin-top: 8px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(30,74,52,0.45);
+  }
+
+  .form-submit:active { transform: translateY(0); }
+
+  .msg {
+    margin-top: 16px;
+    padding: 11px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .msg-error {
+    background: rgba(176,48,48,0.07);
+    border: 1px solid rgba(176,48,48,0.2);
+    color: var(--error);
+  }
+
+  .msg-success {
+    background: rgba(42,99,71,0.07);
+    border: 1px solid rgba(42,99,71,0.2);
+    color: var(--forest-mid);
+  }
+
+  .back-link {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+  }
+
+  .back-link a {
+    color: var(--forest-mid);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .back-link a:hover { border-color: var(--forest-mid); }
+
+  @media (max-width: 720px) {
+    nav { padding: 16px 20px; }
+    .hero h1 { font-size: 2.4rem; }
+    .feature-item {
+      padding: 18px 20px;
+      border-right: none;
+      border-bottom: 1px solid rgba(184,132,90,0.12);
+      width: 100%;
+    }
+    .login-split {
+      flex-direction: column;
+      max-width: 420px;
+    }
+    .login-deco {
+      flex: none;
+      padding: 32px 28px;
+      min-height: 200px;
+    }
+    .login-deco .deco-bottom { display: none; }
+    .login-form-panel { padding: 36px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="page-landing">
+  <div class="bg-organic"></div>
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-mark">🐩</div>
+      <div class="nav-logo-text">Pet<span>Web</span></div>
+    </div>
+    <div class="nav-badge">Gestão Veterinária</div>
+  </nav>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Sistema Profissional</div>
+      <h1>Cuidado animal com <em>excelência</em> e precisão</h1>
+      <p>Gerencie consultas, prontuários e agendamentos da sua clínica veterinária em um só lugar, com segurança e eficiência.</p>
+      <form action="/login" method="get">
+        <button class="btn-primary" type="submit" onclick="showLogin()">
+            🔑 Acessar Sistema
+        </button>
+    </form>
+    
+    <form action="/usuarios/criar" method="get">
+        <button class="btn-secondary" type="submit" onclick="showCadastro()">
+            ✍️ Cadastrar-se
+        </button>
+    </form>
+    </div>
+  </div>
+
+ 
+
+
+
+  <div class="features">
+    <div class="feature-item">
+      <div class="feature-icon">📋</div>
+      <div class="feature-text">
+        <strong>Prontuários Digitais</strong>
+        <span>Histórico completo do paciente</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">📅</div>
+      <div class="feature-text">
+        <strong>Agendamento Online</strong>
+        <span>Consultas e retornos</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💊</div>
+      <div class="feature-text">
+        <strong>Controle de Estoque</strong>
+        <span>Medicamentos e vacinas</span>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-text">
+        <strong>Acesso Seguro</strong>
+        <span>Dados protegidos e criptografados</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="page-login" style="display:none;">
+  <div class="bg-organic"></div>
+  <div class="login-split">
+    <div class="login-deco">
+      <div class="deco-top">
+        <div class="deco-logo">🐾</div>
+        <h2>Bem-vindo de volta</h2>
+        <p>Acesse sua conta para gerenciar a clínica com eficiência e cuidado.</p>
+      </div>
+      <div class="deco-bottom">
+        <div class="deco-stat">
+          <div class="deco-stat-icon">🐶</div>
+          <div class="deco-stat-text">
+            <strong>Pequenos Animais</strong>
+            <span>Cães, gatos e mais</span>
+          </div>
+        </div>
+        <div class="deco-stat">
+          <div class="deco-stat-icon">🐄</div>
+          <div class="deco-stat-text">
+            <strong>Grande Porte</strong>
+            <span>Bovinos, equinos e outros</span>
+          </div>
+        </div>
+        <div class="deco-stat">
+          <div class="deco-stat-icon">🏥</div>
+          <div class="deco-stat-text">
+            <strong>Atendimento 24h</strong>
+            <span>Sistema sempre disponível</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="login-form-panel">
+      <div class="login-heading">
+        <h1>Entrar na conta</h1>
+        <p>Preencha suas credenciais para continuar</p>
+        <div class="login-divider"></div>
+      </div>
+      <form th:action="@{/login}" method="post" action="#" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" placeholder="seu.usuario" required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="toggle-pw" onclick="togglePw()" title="Mostrar/ocultar senha">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">
+          <span>Entrar</span>
+          <span>→</span>
+        </button>
+      </form>
+      <p class="msg msg-error"   th:if="${param.error}" >⚠️ Usuário ou senha inválidos. Tente novamente.</p>
+      <p class="msg msg-success" th:if="${param.logout}">✅ Logout efetuado com sucesso.</p>
+      <p class="msg msg-error" id="demo-error" style="display:none;">⚠️ Usuário ou senha inválidos. Tente novamente.</p>
+      <div class="back-link">
+        <a href="#" onclick="showLanding(); return false;">← Voltar à página inicial</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showLogin() {
+    document.getElementById('page-landing').style.display = 'none';
+    document.getElementById('page-login').style.display  = 'flex';
+    window.scrollTo(0, 0);
+  }
+
+  function showLanding() {
+    document.getElementById('page-login').style.display  = 'none';
+    document.getElementById('page-landing').style.display = 'flex';
+    window.scrollTo(0, 0);
+  }
+
+  function showCadastro() {
+    // Adapte para sua rota: window.location.href = '/usuarios/criar';
+    alert('Redirecionando para o cadastro…\n(adapte para sua rota: /usuarios/criar)');
+  }
+
+  function togglePw() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  }
+
+  function handleLogin(e) {
+    // REMOVA em produção — apenas demo visual
+    e.preventDefault();
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    if (!u || !p) return;
+    document.getElementById('demo-error').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('demo-error').style.display = 'none';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>

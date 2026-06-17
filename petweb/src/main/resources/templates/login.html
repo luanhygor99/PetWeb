@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acesso ao Sistema</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:     #F7F0E6;
+    --sand:      #E8D9C0;
+    --clay:      #C4956A;
+    --bark:      #5C4033;
+    --bark-dark: #3E2A1E;
+    --moss:      #2F855A;
+    --moss-dark: #276749;
+    --text:      #3A2A1E;
+    --text-light:#7A5C46;
+    --error:     #C53030;
+    --radius:    12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+
+    background:
+      linear-gradient(rgba(245,233,220,0.92), rgba(234,215,197,0.95)),
+      url('https://super.abril.com.br/comportamento/caes-tendem-a-te-ignorar-se-souberem-que-voce-esta-mentindo-sugere-estudo/');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  /* floating bg paws */
+  body::before {
+    content: '🐾 🐾 🐾 🐾 🐾';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 80px;
+    opacity: 0.04;
+    pointer-events: none;
+    letter-spacing: 60px;
+  }
+
+  .container {
+    background: #FFFDF9;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      0 8px 24px rgba(0,0,0,0.1),
+      0 24px 48px rgba(0,0,0,0.08);
+    overflow: hidden;
+    animation: cardIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── TOP BANNER ── */
+  .banner {
+    height: 130px;
+    background:
+      linear-gradient(160deg, #2B5038 0%, #1E3828 60%, #162B1E 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% -20%, rgba(196,149,106,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at -10% 100%, rgba(58,107,74,0.5) 0%, transparent 60%);
+  }
+
+  /* rotating rings */
+  .banner::after {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+    top: -60px; right: -60px;
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .banner-icon {
+    position: relative;
+    z-index: 1;
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 32px 30px 28px;
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .heading p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  .heading-bar {
+    width: 36px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clay), var(--moss));
+    border-radius: 99px;
+    margin: 10px auto 0;
+  }
+
+  /* form */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+  }
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    opacity: 0.5;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px 12px 12px 38px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--sand);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  }
+
+  input:focus {
+    border-color: var(--moss);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(47,133,90,0.1);
+  }
+
+  .input-wrap:focus-within .input-icon {
+    opacity: 1;
+  }
+
+  .toggle-pw {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--text-light);
+    padding: 4px;
+    line-height: 1;
+    transition: color 0.2s;
+    margin: 0;
+    box-shadow: none;
+  }
+  .toggle-pw:hover { color: var(--moss); background: none; box-shadow: none; transform: translateY(-50%); }
+
+  button[type="submit"] {
+    margin-top: 6px;
+    padding: 13px;
+    border: none;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--moss) 0%, var(--moss-dark) 100%);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(47,133,90,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(47,133,90,0.4);
+    background: linear-gradient(135deg, var(--moss) 0%, var(--moss-dark) 100%);
+  }
+
+  button[type="submit"]:active {
+    transform: translateY(0);
+  }
+
+  /* messages */
+  .msg {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .error {
+    background: rgba(197,48,48,0.07);
+    border: 1px solid rgba(197,48,48,0.2);
+    color: var(--error);
+  }
+
+  .success {
+    background: rgba(47,133,90,0.07);
+    border: 1px solid rgba(47,133,90,0.2);
+    color: var(--moss);
+  }
+
+  /* footer */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #C0AFA0;
+    padding: 0 30px 22px;
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Banner topo -->
+    <div class="banner">
+      <div class="banner-icon">🐩</div>
+    </div>
+
+    <!-- Conteúdo -->
+    <div class="body">
+
+      <div class="heading">
+        <h1>Clínica Pet</h1>
+        <p>Acesse sua conta para continuar</p>
+        <div class="heading-bar"></div>
+      </div>
+
+      <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" placeholder="seu.usuario" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+            <button type="button" class="toggle-pw" onclick="togglePw()" title="Mostrar/ocultar">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit">
+          <span>Entrar</span>
+          <span>→</span>
+        </button>
+
+      </form>
+
+      <p class="msg error"   th:if="${param.error}">⚠️ Login inválido. Tente novamente.</p>
+      <p class="msg success" th:if="${param.logout}">✅ Logout efetuado com sucesso.</p>
+
+    </div>
+
+    <div class="footer">© 2026 Clínica Veterinária</div>
+
+  </div>
+
+  <script>
+    function togglePw() {
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+</body>
+</html>

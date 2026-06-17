@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente - Sistema PetWeb</title>
+
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom, #F5E9DC, #EAD7C5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            background-color: #FFFFFF;
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 45px;
+            border-radius: 12px;
+            border-left: 8px solid #8B5E3C;
+            box-shadow: 0 12px 30px rgba(139, 94, 60, 0.25);
+        }
+
+        h1 {
+            text-align: center;
+            color: #8B5E3C;
+            margin-bottom: 35px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #5C3A21;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 22px;
+            border-radius: 6px;
+            border: 1px solid #D6C2B0;
+            background-color: #F5E9DC;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #8B5E3C;
+            background-color: #FFFFFF;
+            box-shadow: 0 0 8px rgba(139, 94, 60, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            background-color: #8B5E3C;
+            color: #FFFFFF;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #6F472C;
+            transform: translateY(-2px);
+        }
+
+        /* Pequeno detalhe decorativo rural */
+        .form-container::before {
+            content: "🐄 Sistema Veterinário Rural";
+            display: block;
+            text-align: center;
+            font-size: 13px;
+            color: #A0AEC0;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Cadastro de Cliente</h1>
+
+        <form th:action="@{/clientes/salvar}" method="post" th:object="${cliente}">
+            <input type="hidden" th:field="*{idCliente}">
+
+            <label for="nomeCliente">Nome:</label>
+            <input type="text" id="nomeCliente" th:field="*{nomeCliente}">
+
+            <label for="emailCliente">Email:</label>
+            <input type="email" id="emailCliente" th:field="*{emailCliente}">
+
+            <label for="telefoneCliente">Telefone:</label>
+            <input type="text" id="telefoneCliente" th:field="*{telefoneCliente}">
+
+            <label for="enderecoCliente">Endereço:</label>
+            <input type="text" id="enderecoCliente" th:field="*{enderecoCliente}">
+
+            <label for="cpfCliente">CPF:</label>
+            <input type="text" id="cpfCliente" th:field="*{cpfCliente}">
+
+            <button type="submit">Salvar Cliente</button>
+        </form>
+    </div>
+
+</body>
+</html>

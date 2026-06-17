@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema PetWeb</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:      #F7F0E6;
+    --sand:       #E8D9C0;
+    --clay:       #C4956A;
+    --bark:       #5C4033;
+    --bark-dark:  #3E2A1E;
+    --moss:       #2F855A;
+    --moss-dark:  #276749;
+    --text:       #3A2A1E;
+    --text-light: #7A5C46;
+    --radius:     12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background:
+      linear-gradient(rgba(245,233,220,0.92), rgba(234,215,197,0.95)),
+      url('https://super.abril.com.br/comportamento/caes-tendem-a-te-ignorar-se-souberem-que-voce-esta-mentindo-sugere-estudo/');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '🐾 🐾 🐾 🐾 🐾';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 80px;
+    opacity: 0.04;
+    pointer-events: none;
+    letter-spacing: 60px;
+  }
+
+  .container {
+    background: #FFFDF9;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      0 8px 24px rgba(0,0,0,0.1),
+      0 24px 48px rgba(0,0,0,0.08);
+    overflow: hidden;
+    animation: cardIn 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── BANNER ── */
+  .banner {
+    height: 140px;
+    background: linear-gradient(160deg, #2B5038 0%, #1E3828 60%, #162B1E 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% -20%, rgba(196,149,106,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at -10% 100%, rgba(58,107,74,0.5) 0%, transparent 60%);
+  }
+
+  .banner::after {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+    top: -60px; right: -60px;
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .banner-icon {
+    position: relative;
+    z-index: 1;
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 32px 30px 30px;
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .heading p {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  .heading-bar {
+    width: 36px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clay), var(--moss));
+    border-radius: 99px;
+    margin: 10px auto 0;
+  }
+
+  /* ── NAV CARDS ── */
+  .nav-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--cream);
+    border: 1.5px solid var(--sand);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-card::after {
+    content: '→';
+    position: absolute;
+    right: 18px;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .nav-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: var(--clay);
+    background: #fff;
+  }
+
+  .nav-card:hover::after {
+    transform: translateX(4px);
+    color: var(--moss);
+  }
+
+  .nav-icon {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .nav-icon.green {
+    background: linear-gradient(135deg, #2F855A, #276749);
+    box-shadow: 0 4px 12px rgba(47,133,90,0.3);
+  }
+
+  .nav-icon.clay {
+    background: linear-gradient(135deg, var(--clay), var(--bark));
+    box-shadow: 0 4px 12px rgba(196,149,106,0.35);
+  }
+
+  .nav-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .nav-desc {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #C0AFA0;
+    padding: 0 30px 22px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="banner">
+    <div class="banner-icon">🐩</div>
+  </div>
+
+  <div class="body">
+
+    <div class="heading">
+      <h1>Bem-vindo ao PetWeb</h1>
+      <p>Selecione uma área para começar</p>
+      <div class="heading-bar"></div>
+    </div>
+
+    <nav class="nav-grid">
+
+      <a href="/clientes/listar" class="nav-card">
+        <div class="nav-icon green">👥</div>
+        <div>
+          <div class="nav-label">Clientes</div>
+          <div class="nav-desc">Visualizar e gerenciar tutores</div>
+        </div>
+      </a>
+
+      <a href="/animais/listar" class="nav-card">
+        <div class="nav-icon clay">🐶</div>
+        <div>
+          <div class="nav-label">Animais</div>
+          <div class="nav-desc">Visualizar e gerenciar pets</div>
+        </div>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <div class="footer">© 2026 Clínica Veterinária</div>
+
+</div>
+
+</body>
+</html>

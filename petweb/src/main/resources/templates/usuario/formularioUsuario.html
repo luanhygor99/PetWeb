@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro do Usuário</title>
+
+    <style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(#F5E9DC, #EAD7C5);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 420px;
+        background: #FFFFFF;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        border: 2px solid #8B5E3C;
+    }
+
+    .banner {
+        height: 120px;
+        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                    url('https://images.unsplash.com/photo-1500595046743-cd271d694d30');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #5C4033;
+        margin-bottom: 20px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        margin-top: 10px;
+        margin-bottom: 5px;
+        color: #5C4033;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        padding: 10px;
+        border-radius: 6px;
+        border: 2px solid #8B5E3C;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #2F855A;
+        box-shadow: 0 0 6px rgba(47, 133, 90, 0.4);
+    }
+
+    /* GRID para login e senha */
+
+    .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+    }
+
+    input[type="submit"] {
+        margin-top: 20px;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        background-color: #2F855A;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #276749;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="banner"></div>
+
+        <div class="content">
+            <h1>👤 Cadastro de Usuário</h1>
+
+            <form th:action="@{/usuarios/salvar}" method="post" th:object="${usuario}">
+                <input type="hidden" th:field="*{idUsuario}">
+
+                <label>Nome:</label>
+                <input type="text" th:field="*{nomeUsuario}">
+
+                <label>E-mail:</label>
+                <input type="text" th:field="*{emailUsuario}">
+
+                <label>CPF:</label>
+                <input type="text" th:field="*{cpfUsuario}">
+
+                <label>Telefone:</label>
+                <input type="text" th:field="*{telefoneUsuario}">
+
+                <label>Login:</label>
+                <input type="text" th:field="*{loginUsuario}">
+
+                <label>Senha:</label>
+                <input type="password" th:field="*{senhaUsuario}">
+
+                <input type="submit" value="Salvar">
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>

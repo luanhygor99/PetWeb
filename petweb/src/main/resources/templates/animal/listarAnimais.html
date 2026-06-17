@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listagem de Animais</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:      #F7F0E6;
+    --sand:       #E8D9C0;
+    --clay:       #C4956A;
+    --bark:       #5C4033;
+    --bark-dark:  #3E2A1E;
+    --moss:       #2F855A;
+    --moss-dark:  #276749;
+    --moss-light: #EBF5F0;
+    --text:       #3A2A1E;
+    --text-light: #7A5C46;
+    --error:      #C53030;
+    --radius:     12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+    color: var(--text);
+    background: linear-gradient(rgba(245,233,220,0.92), rgba(234,215,197,0.95));
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: '🐾 🐾 🐾 🐾 🐾';
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    font-size: 80px;
+    opacity: 0.04;
+    pointer-events: none;
+    letter-spacing: 60px;
+  }
+
+  .page {
+    max-width: 1000px;
+    margin: 0 auto;
+    animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-card {
+    background: linear-gradient(160deg, #2B5038 0%, #1E3828 60%, #162B1E 100%);
+    border-radius: 20px 20px 0 0;
+    padding: 28px 32px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 80% -20%, rgba(196,149,106,0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at -10% 110%, rgba(58,107,74,0.45) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .header-card::after {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: -80px; right: -60px;
+    animation: spin 22s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .header-left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-icon {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-5px); }
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+
+  .header-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  .btn-add {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-add:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  .table-card {
+    background: #FFFDF9;
+    border-radius: 0 0 20px 20px;
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.06),
+      0 16px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+
+  .table-toolbar {
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--sand);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 9px 12px 9px 34px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--sand);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--moss);
+    box-shadow: 0 0 0 3px rgba(47,133,90,0.1);
+    background: #fff;
+  }
+
+  .count-badge {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: 500;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  thead tr {
+    background: var(--cream);
+    border-bottom: 2px solid var(--sand);
+  }
+
+  thead th {
+    padding: 13px 18px;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  thead th:last-child { text-align: center; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(232,217,192,0.5);
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(247,240,230,0.6); }
+
+  tbody td {
+    padding: 14px 18px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+
+  .cell-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clay), var(--bark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .name-text { font-weight: 500; }
+
+  .raca-text {
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+
+  .porte-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--moss-light);
+    color: var(--moss-dark);
+    border: 1px solid rgba(47,133,90,0.18);
+  }
+
+  .peso-mono {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    background: var(--cream);
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--sand);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-edit {
+    background: var(--cream);
+    color: var(--bark);
+    border: 1.5px solid var(--sand);
+  }
+
+  .btn-edit:hover {
+    background: var(--sand);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+
+  .btn-delete {
+    background: rgba(197,48,48,0.07);
+    color: var(--error);
+    border: 1.5px solid rgba(197,48,48,0.18);
+  }
+
+  .btn-delete:hover {
+    background: rgba(197,48,48,0.14);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(197,48,48,0.12);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 52px 24px;
+    color: var(--text-light);
+  }
+
+  .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+  .empty-state p { font-size: 0.9rem; }
+
+  .footer {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #C0AFA0;
+    padding: 18px 0 0;
+  }
+
+  @media (max-width: 700px) {
+    .header-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .btn-add { width: 100%; justify-content: center; }
+    thead th, tbody td { padding: 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header-card">
+    <div class="header-left">
+      <div class="header-icon">🐾</div>
+      <div>
+        <div class="header-title">Animais</div>
+        <div class="header-sub">Gerencie os pacientes da clínica</div>
+      </div>
+    </div>
+    <a th:href="@{/animais/criar}" class="btn-add">
+      <span>＋</span>
+      Novo Animal
+    </a>
+  </div>
+
+  <div class="table-card">
+
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" placeholder="Buscar animal..." id="search" oninput="filterTable()">
+      </div>
+      <span class="count-badge" id="count-badge"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="animal-table">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Raça</th>
+            <th>Porte</th>
+            <th>Peso (kg)</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="animal-tbody">
+          <tr th:each="animal : ${animais}">
+            <td>
+              <div class="cell-name">
+                <div class="avatar" th:text="${#strings.substring(animal.nomeAnimal, 0, 2).toUpperCase()}"></div>
+                <span class="name-text" th:text="${animal.nomeAnimal}"></span>
+              </div>
+            </td>
+            <td>
+              <span class="raca-text" th:text="${animal.racaAnimal}"></span>
+            </td>
+            <td>
+              <span class="porte-badge" th:text="${animal.porteAnimal}"></span>
+            </td>
+            <td>
+              <span class="peso-mono" th:text="${animal.pesoAnimal}"></span>
+            </td>
+            <td>
+              <div class="actions">
+                <a class="btn-action btn-edit"
+                   th:href="@{/animais/editar/{id}(id=${animal.idAnimal})}">✏️ Editar</a>
+                <a class="btn-action btn-delete"
+                   th:href="@{/animais/excluir/{id}(id=${animal.idAnimal})}"
+                   onclick="return confirm('Deseja excluir este animal?')">🗑️ Excluir</a>
+              </div>
+            </td>
+          </tr>
+
+          <tr class="empty-row" style="display:none">
+            <td colspan="5">
+              <div class="empty-state">
+                <div class="empty-icon">🐕</div>
+                <p>Nenhum animal encontrado.</p>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="footer">Sistema de Gestão Veterinária &mdash; Animais</div>
+</div>
+
+<script>
+  function updateBadge() {
+    const tbody = document.getElementById('animal-tbody');
+    const rows  = tbody.querySelectorAll('tr:not(.empty-row)');
+    const visible = [...rows].filter(r => r.style.display !== 'none').length;
+    const badge = document.getElementById('count-badge');
+    badge.textContent = visible === 1
+      ? '1 animal'
+      : `${visible} animais`;
+  }
+
+  function filterTable() {
+    const q     = document.getElementById('search').value.toLowerCase();
+    const tbody = document.getElementById('animal-tbody');
+    const rows  = tbody.querySelectorAll('tr:not(.empty-row)');
+    let anyVisible = false;
+
+    rows.forEach(row => {
+      const match = row.textContent.toLowerCase().includes(q);
+      row.style.display = match ? '' : 'none';
+      if (match) anyVisible = true;
+    });
+
+    const emptyRow = tbody.querySelector('.empty-row');
+    if (emptyRow) emptyRow.style.display = anyVisible ? 'none' : '';
+
+    updateBadge();
+  }
+
+  updateBadge();
+</script>
+</body>
+</html>
